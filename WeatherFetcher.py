@@ -7,14 +7,19 @@ def weather_fetcher(target_city):
     #Handles errors that may occur due to network issues or invalid city names
     try:
         response = requests.get(url)
-        print(response.text)
         response.raise_for_status()  # Raise an error for bad responses
+        return response.text  # Return the weather data as text
     except requests.RequestException as e:
-        print(f"Error fetching weather data for {target_city}: {e}")
+        return f"Error fetching weather data for {target_city}: {e}"
 
-#While loops so that the app does not close after one search and allows the user to search for multiple cities
-while True:
-    user_input = input("Enter a city name or type 'quit' to exit: ")
-    if user_input.lower() == 'quit':
-        break
-    weather_fetcher(user_input)
+def main():
+    #While loops so that the app does not close after one search and allows the user to search for multiple cities
+    while True:
+        user_input = input("Enter a city name or type 'quit' to exit: ")
+        if user_input.lower() == 'quit':
+            break
+        weather_report = weather_fetcher(user_input)
+        print(weather_report)
+
+if __name__ == "__main__":
+    main()
